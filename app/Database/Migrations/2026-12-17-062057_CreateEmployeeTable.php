@@ -3,6 +3,7 @@
 namespace App\Database\Migrations;
 
 use CodeIgniter\Database\Migration;
+use CodeIgniter\Database\RawSql;
 
 class CreateEmployeeTable extends Migration
 {
@@ -11,51 +12,51 @@ class CreateEmployeeTable extends Migration
         $this->forge->addField([
             'id' => [
                 'type'           => 'INT',
-                'unsigned'       => true,
+                'constraint'     => 11,
+                'unsigned'       => false,
                 'auto_increment' => true,
             ],
             'name' => [
                 'type'       => 'VARCHAR',
-                'constraint' => '100',
-                'null'       => false,
+                'constraint' => 100,
             ],
             'email' => [
                 'type'       => 'VARCHAR',
-                'constraint' => '150',
-                'null'       => false,
+                'constraint' => 150,
                 'unique'     => true,
             ],
             'phone' => [
-                'type'       => 'VARCHAR',
-                'constraint' => '20',
-                'null'       => false,
+                'type'       => 'INT',
+                'constraint' => 10,
             ],
             'designation' => [
                 'type'       => 'VARCHAR',
-                'constraint' => '100',
-                'null'       => false,
+                'constraint' => 100,
             ],
             'salary' => [
                 'type'       => 'DECIMAL',
                 'constraint' => '10,2',
-                'null'       => false,
             ],
             'access_level' => [
                 'type'       => 'ENUM',
-                'constraint' => ['ADMIN','MANAGER', 'EMPLOYEE'],
-                'null'       => false,
+                'constraint' => ['ADMIN', 'MANAGER', 'EMPLOYEE'],
+                'default'    => 'EMPLOYEE',
             ],
             'status' => [
                 'type'       => 'ENUM',
                 'constraint' => ['active', 'inactive'],
                 'default'    => 'active',
-                'null'       => false,
             ],
             'created_at' => [
-                'type' => 'TIMESTAMP',
-                'default' => 'CURRENT_TIMESTAMP',
+                'type'    => 'TIMESTAMP',
+                'default' => new RawSql('CURRENT_TIMESTAMP'),    
+            ],
+            'updated_at' => [
+                'type' => 'DATETIME',
+                'null' => true,
             ],
         ]);
+
         $this->forge->addKey('id', true);
         $this->forge->createTable('employees');
     }
