@@ -134,7 +134,7 @@ class Database extends Config
     //     * You may need the following environment variables:
     //     *   NLS_LANG                = 'AMERICAN_AMERICA.UTF8'
     //     *   NLS_DATE_FORMAT         = 'YYYY-MM-DD HH24:MI:SS'
-    //     *   NLS_TIMESTAMP_FORMAT    = 'YYYY-MM-DD HH24:MI:SS'
+    //     *   NLS__FORMAT    = 'YYYY-MM-DD HH24:MI:SS'
     //     *   NLS_TIMESTAMP_TZ_FORMAT = 'YYYY-MM-DD HH24:MI:SS'
     //     *
     //     * @var array<string, mixed>
