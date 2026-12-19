@@ -42,10 +42,10 @@ class EmployeeController extends BaseController
         }
 
         $insertId = $this->employeeModel->insert([
-            'name'         => trim((string) $this->request->getPost('name')),
-            'email'        => trim((string) $this->request->getPost('email')),
-            'phone'        => trim((string) $this->request->getPost('phone')),
-            'designation'  => trim((string) $this->request->getPost('designation')),
+            'name'         => $this->request->getPost('name'),
+            'email'        => $this->request->getPost('email'),
+            'phone'        => $this->request->getPost('phone'),
+            'designation'  => $this->request->getPost('designation'),
             'salary'       => $this->request->getPost('salary'),
             'access_level' => $this->request->getPost('access_level'),
             'status'       => $this->request->getPost('status'),
@@ -100,10 +100,10 @@ class EmployeeController extends BaseController
 
         $updated = $this->employeeModel->update($id, [
             'id'           => $id,
-            'name'         => trim((string) $postData['name']),
-            'email'        => trim((string) $postData['email']),
-            'phone'        => trim((string) $postData['phone']),
-            'designation'  => trim((string) $postData['designation']),
+            'name'         => $postData['name'],
+            'email'        => $postData['email'],
+            'phone'        => $postData['phone'],
+            'designation'  => $postData['designation'],
             'salary'       => $postData['salary'],
             'access_level' => $postData['access_level'],
             'status'       => $postData['status'],

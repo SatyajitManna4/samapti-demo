@@ -13,9 +13,11 @@ class EmployeeModel extends Model
     protected $useTimestamps    = true;
     protected $createdField     = 'created_at';
     protected $updatedField     = 'updated_at';
+    protected $useSoftDeletes   = true;
+    protected $deletedField     = 'deleted_at';
 
     protected $allowedFields = [
-        'id',
+        'id', 
         'name',
         'email',
         'phone',
