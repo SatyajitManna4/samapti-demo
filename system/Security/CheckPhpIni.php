@@ -145,7 +145,7 @@ class CheckPhpIni
             'max_input_vars'          => ['remark' => 'The default is 1000.'],
             'request_order'           => ['recommended' => 'GP'],
             'variables_order'         => ['recommended' => 'GPCS'],
-            'date.timezone'           => ['recommended' => 'UTC'],
+            'date.timezone'           => ['recommended' => 'IST'],
             'mbstring.language'       => ['recommended' => 'neutral'],
             'opcache.enable'          => ['recommended' => '1'],
             'opcache.enable_cli'      => ['recommended' => '0', 'remark' => 'Enable when you are using queues or running repetitive CLI tasks'],

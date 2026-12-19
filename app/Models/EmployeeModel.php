@@ -11,7 +11,11 @@ class EmployeeModel extends Model
     protected $useAutoIncrement = true;
     protected $returnType       = 'array';
     protected $useTimestamps    = true;
-    protected $allowedFields    = [
+    protected $createdField     = 'created_at';
+    protected $updatedField     = 'updated_at';
+
+    protected $allowedFields = [
+        'id',
         'name',
         'email',
         'phone',
@@ -22,15 +26,15 @@ class EmployeeModel extends Model
     ];
 
     protected $validationRules = [
-        'name'         => 'required|string|max_length[100]',
+        'id'           => 'permit_empty|is_natural_no_zero',
+        'name'         => 'required|string|min_length[2]|max_length[100]',
         'email'        => 'required|valid_email|max_length[150]|is_unique[employees.email,id,{id}]',
-        'phone'        => 'required|min_length[10]|max_length[10]|numeric',
+        'phone'        => 'required|exact_length[10]|numeric',
         'designation'  => 'required|string|max_length[100]',
-        'salary'       => 'required|decimal|max_length[10]',
+        'salary'       => 'required|numeric|greater_than_equal_to[0]',
         'access_level' => 'required|in_list[ADMIN,MANAGER,EMPLOYEE]',
         'status'       => 'required|in_list[active,inactive]',
     ];
-
 
     protected $validationMessages = [
         'email' => [

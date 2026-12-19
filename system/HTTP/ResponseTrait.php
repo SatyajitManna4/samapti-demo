@@ -105,7 +105,7 @@ trait ResponseTrait
      */
     public function setDate(DateTime $date)
     {
-        $date->setTimezone(new DateTimeZone('UTC'));
+        $date->setTimezone(new DateTimeZone('IST'));
 
         $this->setHeader('Date', $date->format('D, d M Y H:i:s') . ' GMT');
 
@@ -345,7 +345,7 @@ trait ResponseTrait
     public function setLastModified($date)
     {
         if ($date instanceof DateTime) {
-            $date->setTimezone(new DateTimeZone('UTC'));
+            $date->setTimezone(new DateTimeZone('IST'));
             $this->setHeader('Last-Modified', $date->format('D, d M Y H:i:s') . ' GMT');
         } elseif (is_string($date)) {
             $this->setHeader('Last-Modified', $date);

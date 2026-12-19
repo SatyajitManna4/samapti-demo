@@ -263,9 +263,9 @@ trait TimeTrait
      */
     public static function createFromTimestamp(float|int $timestamp, $timezone = null, ?string $locale = null): static
     {
-        $time = new static(sprintf('@%.6F', $timestamp), 'UTC', $locale);
+        $time = new static(sprintf('@%.6F', $timestamp), 'IST', $locale);
 
-        $timezone ??= 'UTC';
+        $timezone ??= 'IST';
 
         return $time->setTimezone($timezone);
     }
@@ -948,10 +948,10 @@ trait TimeTrait
      */
     public function equals($testTime, ?string $timezone = null): bool
     {
-        $testTime = $this->getUTCObject($testTime, $timezone);
+        $testTime = $this->getISTObject($testTime, $timezone);
 
         $ourTime = $this->toDateTime()
-            ->setTimezone(new DateTimeZone('UTC'))
+            ->setTimezone(new DateTimeZone('IST'))
             ->format('Y-m-d H:i:s.u');
 
         return $testTime->format('Y-m-d H:i:s.u') === $ourTime;
@@ -990,7 +990,7 @@ trait TimeTrait
      */
     public function isBefore($testTime, ?string $timezone = null): bool
     {
-        $testTime = $this->getUTCObject($testTime, $timezone);
+        $testTime = $this->getISTObject($testTime, $timezone);
 
         $testTimestamp = $testTime->getTimestamp();
         $ourTimestamp  = $this->getTimestamp();
