@@ -52,9 +52,10 @@ class CreateEmployeeTable extends Migration
                 'default' => new RawSql('CURRENT_TIMESTAMP'),    
             ],
             'updated_at' => [
-                'type' => 'DATETIME',
-                'null' => true,
+                'type'    => 'TIMESTAMP',
+                'default' => new RawSql('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'),
             ],
+
         ]);
 
         $this->forge->addKey('id', true);
